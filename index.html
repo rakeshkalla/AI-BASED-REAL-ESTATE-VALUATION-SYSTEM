@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Real Estate</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Simple Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-home"></i>
+                <h1>House Predictions</h1>
+            </div>
+            <nav class="nav">
+                <a href="index.html">Home</a>
+                <a href="browse.html">Browse</a>
+                <a href="agent.html">Agents</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="chatbot.html">Chatbot</a>
+                <a href="loan.html">Loan</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+                <a href="login.html">Login</a>
+                <a href="register.html">Register</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Search Section -->
+        <section class="search-section">
+            <h2>Find Your Dream Property</h2>
+            <div class="search-box">
+                <input type="text" placeholder="Enter city or address">
+                <button onclick="window.location.href='browse.html'">Browse</button>
+            </div>
+        </section>
+
+        <!-- Property Slideshow -->
+        <section class="property-slider">
+            <div class="slides">
+                <div class="slide">
+                    <div class="property-image">
+                        <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Beautiful Family Home">
+                        <div class="image-info">
+                            <span>Featured</span>
+                        </div>
+                    </div>
+                    <div class="property-details">
+                        <h3>Beautiful Family Home</h3>
+                        <p class="location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Mumbai, Maharashtra
+                        </p>
+                        <div class="features">
+                            <div class="feature">
+                                <i class="fas fa-bed"></i>
+                                <span>3 Bedrooms</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-bath"></i>
+                                <span>2 Bathrooms</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-car"></i>
+                                <span>2 Parking</span>
+                            </div>
+                        </div>
+                        <div class="price">
+                            <span class="amount">Rupee 60,000</span>
+                            <span class="period">per month</span>
+                        </div>
+                        <div class="buttons">
+                            <button class="btn-primary">Contact Agent</button>
+                            <button class="btn-secondary">Save</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slide">
+                    <div class="property-image">
+                        <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Modern Villa">
+                        <div class="image-info">
+                            <span>New</span>
+                        </div>
+                    </div>
+                    <div class="property-details">
+                        <h3>Modern Villa</h3>
+                        <p class="location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Pune, Maharashtra
+                        </p>
+                        <div class="features">
+                            <div class="feature">
+                                <i class="fas fa-bed"></i>
+                                <span>4 Bedrooms</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-bath"></i>
+                                <span>3 Bathrooms</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-water"></i>
+                                <span>Pool</span>
+                            </div>
+                        </div>
+                        <div class="price">
+                            <span class="amount">Rupee 1,50,000</span>
+                            <span class="period">per month</span>
+                        </div>
+                        <div class="buttons">
+                            <button class="btn-primary">Contact Agent</button>
+                            <button class="btn-secondary">Save</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slide">
+                    <div class="property-image">
+                        <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="City Apartment">
+                        <div class="image-info">
+                            <span>Hot</span>
+                        </div>
+                    </div>
+                    <div class="property-details">
+                        <h3>City Apartment</h3>
+                        <p class="location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Bengaluru, Karnataka
+                        </p>
+                        <div class="features">
+                            <div class="feature">
+                                <i class="fas fa-bed"></i>
+                                <span>2 Bedrooms</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-bath"></i>
+                                <span>2 Bathrooms</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-dumbbell"></i>
+                                <span>Gym</span>
+                            </div>
+                        </div>
+                        <div class="price">
+                            <span class="amount">Rupee 75,000</span>
+                            <span class="period">per month</span>
+                        </div>
+                        <div class="buttons">
+                            <button class="btn-primary">Contact Agent</button>
+                            <button class="btn-secondary">Save</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="slider-control prev" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
+            <button class="slider-control next" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
+        </section>
+
+        <!-- Customer Reviews -->
+        <section class="reviews-section">
+            <div class="reviews-header">
+                <h3>Customer Reviews</h3>
+                <div class="reviews-summary">
+                    <span class="avg-rating"><i class="fas fa-star"></i> 4.6</span>
+                    <span class="count">(128 reviews)</span>
+                </div>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer">
+                            <img src="https://i.pravatar.cc/64?img=12" alt="Reviewer">
+                            <div>
+                                <h4>Raj Sharma</h4>
+                                <p class="date">2 weeks ago</p>
+                            </div>
+                        </div>
+                        <div class="review-rating">
+                            <span class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </span>
+                            <span class="rating-value">4.5</span>
+                        </div>
+                    </div>
+                    <p class="review-text">Smooth process and very helpful agent. The property matched the description and photos. Would recommend!</p>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer">
+                            <img src="https://i.pravatar.cc/64?img=32" alt="Reviewer">
+                            <div>
+                                <h4>Sunil Mehta</h4>
+                                <p class="date">1 month ago</p>
+                            </div>
+                        </div>
+                        <div class="review-rating">
+                            <span class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </span>
+                            <span class="rating-value">4.0</span>
+                        </div>
+                    </div>
+                    <p class="review-text">Good selection and responsive support. The neighborhood info was accurate and useful.</p>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer">
+                            <img src="https://i.pravatar.cc/64?img=5" alt="Reviewer">
+                            <div>
+                                <h4>Ananya Rao</h4>
+                                <p class="date">3 months ago</p>
+                            </div>
+                        </div>
+                        <div class="review-rating">
+                            <span class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <i class="far fa-star"></i>
+                            </span>
+                            <span class="rating-value">3.5</span>
+                        </div>
+                    </div>
+                    <p class="review-text">Overall positive experience. Some delays in paperwork but they kept me updated.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Map Section -->
+        <section class="map-section">
+            <div class="map-container">
+                <h3>Location</h3>
+                <div class="map">
+                    <gmp-map
+                      center="13.067439,80.237617"
+                      zoom="10"
+                      map-id="DEMO_MAP_ID"
+                      style="block-size: 400px; inline-size: 100%; border-radius: 12px; overflow: hidden;"
+                    ></gmp-map>
+                </div>
+            </div>
+            
+            <div class="nearby">
+                <h4>Nearby Places</h4>
+                <ul>
+                    <li><i class="fas fa-shopping-cart"></i> Shopping Mall - 5 min walk</li>
+                    <li><i class="fas fa-utensils"></i> Restaurants - 3 min walk</li>
+                    <li><i class="fas fa-school"></i> Schools - 10 min drive</li>
+                    <li><i class="fas fa-hospital"></i> Hospital - 15 min drive</li>
+                    <li><i class="fas fa-train"></i> Mumbai Central - 20 min drive</li>
+                    <li><i class="fas fa-plane"></i> Mumbai Airport - 45 min drive</li>
+                </ul>
+            </div>
+        </section>
+
+            <!-- Simple Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 House Predictions. All rights reserved.</p>
+    </footer>
+
+    <script
+      src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBmU_NE3pPxHyyVgmsZ-xCfxjAlSWO4RJ8&libraries=maps"
+      defer
+    ></script>
+    <script src="script.js"></script>
+</body>
+</html>

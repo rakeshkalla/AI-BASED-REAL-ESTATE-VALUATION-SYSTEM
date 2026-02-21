@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Estate Chatbot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="chatbot.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Back Button -->
+        <div class="back-button-container">
+            <button class="back-button" onclick="window.location.href='index.html'">
+                <i class="fas fa-arrow-left"></i>
+                Back to Home
+            </button>
+        </div>
+        
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <button class="new-chat-btn" id="new-chat-btn">
+                    <span>+</span> New Chat
+                </button>
+                <button class="sidebar-toggle" id="sidebar-toggle">
+                    <span>☰</span>
+                </button>
+            </div>
+            <div class="chat-history" id="chat-history">
+                <div class="chat-history-item active" data-chat-id="current">
+                    <span class="chat-title">Current Chat</span>
+                    <span class="chat-time">Now</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Chat Area -->
+        <div class="main-content">
+            <div class="chat-container">
+                <div class="chat-header">
+                    <button class="menu-btn" id="menu-btn">☰</button>
+                    <h2>House Hunter</h2>
+                </div>
+                <div class="chat-box" id="chat-box">
+                    <div class="message bot-message">
+                        <p>Hello! I'm PropPanda. How can I help you find a property today?</p>
+                    </div>
+                </div>
+                <!-- Email Collection Form -->
+                <div class="email-collection" id="email-collection" style="display: none;">
+                    <div class="email-collection-content">
+                        <div class="email-collection-header">
+                            <h3>Get Personalized Recommendations</h3>
+                            <p>To receive tailored property suggestions and schedule viewings, please provide your email address.</p>
+                        </div>
+                        <div class="email-collection-form">
+                            <input type="email" id="user-email" placeholder="Enter your email address" required>
+                            <div class="email-collection-buttons">
+                                <button id="submit-email" class="submit-email-btn">Submit Email</button>
+                                <button id="skip-email" class="skip-email-btn">Skip for now</button>
+                            </div>
+                            <div class="email-error" id="email-error" style="display: none;"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chat-input">
+                    <input type="text" id="user-input" placeholder="Ask me about properties...">
+                    <button id="voice-btn" class="voice-btn" title="Voice Assistant">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                    <button id="send-btn">Send</button>
+                </div>
+                
+                <!-- Voice Response Player -->
+                <div class="voice-response" id="voice-response" style="display: none;">
+                    <div class="voice-response-content">
+                        <i class="fas fa-volume-up"></i>
+                        <span>🎧 Voice response playing...</span>
+                    </div>
+                    <audio id="voice-audio" controls style="display: none;"></audio>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="chatbot.js"></script>
+</body>
+</html>

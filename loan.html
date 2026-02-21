@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loan & EMI Calculator - House Predictions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <div class="logo">
+        <i class="fas fa-home"></i>
+        <h1>House Predictions</h1>
+      </div>
+      <nav class="nav">
+        <!-- updateNavigation() injects links and profile menu -->
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content" style="padding: 3rem 1rem;">
+    <div class="container" style="max-width: 1100px; margin: 0 auto; display: grid; gap: 1rem;">
+      <section class="page-header" style="margin-bottom: 0;">
+        <h2>Home Loan & EMI Calculator</h2>
+        <p>Estimate EMI, check eligibility, and get a suggested bank to apply instantly.</p>
+      </section>
+
+      <section class="contact-form-card" style="display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 1.25rem;">
+        <form id="loanForm" class="form" style="background: rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.15); border-radius:20px; padding: 1.5rem;">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="propertyPrice">Property Price (₹)</label>
+              <div class="input-group">
+                <i class="fas fa-indian-rupee-sign"></i>
+                <input id="propertyPrice" type="number" placeholder="e.g. 8500000" min="0" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="downPayment">Down Payment (₹)</label>
+              <div class="input-group">
+                <i class="fas fa-wallet"></i>
+                <input id="downPayment" type="number" placeholder="e.g. 1500000" min="0" value="0" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="interestRate">Interest Rate (% p.a.)</label>
+              <div class="input-group">
+                <i class="fas fa-percent"></i>
+                <input id="interestRate" type="number" step="0.01" placeholder="e.g. 8.50" min="0" value="8.5" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="tenureYears">Tenure (years)</label>
+              <div class="input-group">
+                <i class="fas fa-clock"></i>
+                <input id="tenureYears" type="number" placeholder="e.g. 20" min="1" value="20" required />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="monthlyIncome">Monthly Income (₹)</label>
+              <div class="input-group">
+                <i class="fas fa-briefcase"></i>
+                <input id="monthlyIncome" type="number" placeholder="e.g. 120000" min="0" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="existingEmi">Existing EMIs (₹/mo)</label>
+              <div class="input-group">
+                <i class="fas fa-credit-card"></i>
+                <input id="existingEmi" type="number" placeholder="e.g. 0" min="0" value="0" />
+              </div>
+            </div>
+          </div>
+
+          
+        </form>
+
+        <div class="about-card" style="display: grid; gap: 1rem;">
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap: .75rem;">
+            <div class="contact-card" style="padding:1rem;">
+              <h3 style="margin:0 0 .5rem 0; display:flex; align-items:center; gap:.5rem;"><i class="fas fa-receipt"></i> EMI</h3>
+              <p id="resultEmi" style="font-size:1.5rem; font-weight:800; color:#fff;">₹ 0/mo</p>
+            </div>
+            <div class="contact-card" style="padding:1rem;">
+              <h3 style="margin:0 0 .5rem 0; display:flex; align-items:center; gap:.5rem;"><i class="fas fa-percent"></i> Total Interest</h3>
+              <p id="resultTotalInterest" style="font-size:1.2rem; font-weight:700; color:#fff;">₹ 0</p>
+            </div>
+            <div class="contact-card" style="padding:1rem;">
+              <h3 style="margin:0 0 .5rem 0; display:flex; align-items:center; gap:.5rem;"><i class="fas fa-indian-rupee-sign"></i> Total Payment</h3>
+              <p id="resultTotalAmount" style="font-size:1.2rem; font-weight:700; color:#fff;">₹ 0</p>
+            </div>
+            <div class="contact-card" style="padding:1rem;">
+              <h3 style="margin:0 0 .5rem 0; display:flex; align-items:center; gap:.5rem;"><i class="fas fa-user-check"></i> Eligibility</h3>
+              <p id="resultEligibility" style="font-size:1rem; font-weight:700;">-</p>
+            </div>
+          </div>
+
+          <div class="properties-card" style="padding:1rem; display:flex; justify-content:space-between; align-items:center; gap:1rem;">
+            <div>
+              <h3 style="margin:0 0 .25rem 0; display:flex; align-items:center; gap:.5rem;"><i class="fas fa-building-columns"></i> Suggested Bank</h3>
+              <p id="bankName" style="color:#fff; font-weight:700; margin:0;">-</p>
+            </div>
+            <a id="bankLink" href="#" target="_blank" rel="noopener" class="btn-primary" style="text-decoration:none; display:inline-flex; align-items:center; gap:.5rem;">
+              <i class="fas fa-arrow-up-right-from-square"></i> Apply on Bank Site
+            </a>
+          </div>
+        </div>
+        <!-- Assumptions moved to left column (below form) as a grid child -->
+        <div class="specializations-card" style="padding:1rem;">
+          <h3 style="margin:0 0 .5rem 0; display:flex; align-items:center; gap:.5rem;"><i class="fas fa-circle-info"></i> Assumptions</h3>
+          <ul style="color: rgba(255,255,255,0.9); line-height:1.8; padding-left: 1rem;">
+            <li>EMI is computed with standard amortization formula.</li>
+            <li>Eligibility uses a simple rule: total EMIs ≤ 40% of net monthly income.</li>
+            <li>Bank suggestion is indicative; verify rates and terms on the official site.</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2025 House Predictions. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

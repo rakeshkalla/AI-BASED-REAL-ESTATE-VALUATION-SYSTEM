@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile - House Predictions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+</head>
+<body>
+  <!-- Header (same as other pages, will be hydrated by script.js) -->
+  <header class="header">
+    <div class="header-content">
+      <div class="logo">
+        <i class="fas fa-home"></i>
+        <h1>House Predictions</h1>
+      </div>
+      <nav class="nav">
+        <!-- updateNavigation() injects links and profile menu -->
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content" style="padding: 3rem 1rem;">
+    <div class="container" style="max-width: 900px;">
+      <section class="profile-card" style="background: #ffffff; border: 1px solid #e5e7eb; border-radius: 20px; box-shadow: 0 12px 30px rgba(0,0,0,0.12); padding: 2rem;">
+        <div style="display:flex; align-items:center; gap:1rem; margin-bottom: 1.5rem;">
+          <div style="width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#eef2f7;border:1px solid #e5e7eb;">
+            <i class="fas fa-user" style="font-size:1.5rem;color:#374151;"></i>
+          </div>
+          <div>
+            <h2 id="profileName" style="margin:0; color:#1f2937; font-size:1.6rem; font-weight:800;">&nbsp;</h2>
+            <p style="margin:0.25rem 0 0; color: #6b7280;">Welcome to your profile</p>
+          </div>
+        </div>
+
+        <div class="profile-info" style="display:grid; grid-template-columns: 1fr 1fr; gap:1rem;">
+          <div class="info-item" style="background: #ffffff; border:1px solid #e5e7eb; border-radius:12px; padding:1rem; box-shadow: 0 4px 12px rgba(0,0,0,0.06);">
+            <div style="display:flex; align-items:center; gap:.5rem; color:#111827; font-weight:700; margin-bottom:.5rem;">
+              <i class="fas fa-envelope"></i> Email
+            </div>
+            <div id="profileEmail" style="color: #374151; word-break: break-all;">&nbsp;</div>
+          </div>
+          <div class="info-item" style="background: #ffffff; border:1px solid #e5e7eb; border-radius:12px; padding:1rem; box-shadow: 0 4px 12px rgba(0,0,0,0.06);">
+            <div style="display:flex; align-items:center; gap:.5rem; color:#111827; font-weight:700; margin-bottom:.5rem;">
+              <i class="fas fa-phone"></i> Phone
+            </div>
+            <div id="profilePhone" style="color: #374151;">&nbsp;</div>
+          </div>
+        </div>
+
+        <div style="margin-top: 1.5rem; display:flex; gap:.75rem;">
+          <a href="index.html" class="btn-primary" style="text-decoration:none; display:inline-flex; align-items:center; gap:.5rem;">
+            <i class="fas fa-arrow-left"></i> Back to Home
+          </a>
+          <a href="browse.html" class="btn-secondary" style="text-decoration:none; display:inline-flex; align-items:center; gap:.5rem;">
+            <i class="fas fa-magnifying-glass"></i> Browse Properties
+          </a>
+        </div>
+
+        <hr style="margin:2rem 0; border:0; border-top:1px solid #e5e7eb;" />
+
+        <h3 style="margin:0 0 1rem 0; color:#111827; font-weight:800;">Your Wishlist</h3>
+        <div id="wishlistEmpty" style="display:none; color:#6b7280; background:#f9fafb; border:1px dashed #e5e7eb; border-radius:12px; padding:1rem;">
+          You haven't saved any properties yet. Browse and click Save to add properties to your wishlist.
+        </div>
+        <div id="wishlistGrid" class="properties-grid" style="margin-top:1rem;"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2025 House Predictions. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

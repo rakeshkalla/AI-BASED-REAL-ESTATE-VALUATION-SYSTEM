@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Price Prediction - House Predictions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="ai-prediction.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBmU_NE3pPxHyyVgmsZ-xCfxjAlSWO4RJ8&libraries=places" defer></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-home"></i>
+                <h1>House Predictions</h1>
+            </div>
+            <nav class="nav">
+                <a href="index.html">Home</a>
+                <a href="browse.html">Browse</a>
+                <a href="agent.html">Agents</a>
+                <a href="contact.html">Contact</a>
+                <a href="ai-price-prediction.html" class="active">AI Prediction</a>
+                <div class="hamb    ger-menu">
+                    <button class="hamburger-toggle" aria-haspopup="true" aria-expanded="false" title="More">
+                        <i class="fas fa-bars" style="font-size:1.25rem;"></i>
+                    </button>
+                    <div class="hamburger-dropdown" role="menu">
+                        <a href="dashboard.html" role="menuitem">Dashboard</a>
+                        <a href="chatbot.html" role="menuitem">Chatbot</a>
+                        <a href="loan.html" role="menuitem">Loan</a>
+                        <a href="about.html" role="menuitem">About</a>
+                        <a href="voice-assistant.html" role="menuitem">AI Voice Assistant</a>
+                        <a href="ai-price-prediction.html" role="menuitem" class="active">AI Price Prediction</a>
+                    </div>
+                </div>
+                <div class="profile-menu">
+                    <button class="profile-toggle" aria-haspopup="true" aria-expanded="false" title="Profile menu">
+                        <i class="fas fa-user-circle" style="font-size:1.25rem;"></i>
+                    </button>
+                    <div class="profile-dropdown" role="menu">
+                        <a href="profile.html" role="menuitem">Profile</a>
+                        <a href="#" role="menuitem" class="logout-link">Logout</a>
+                    </div>
+                </div>
+                <span class="welcome-text" style="color: #3498db; font-weight: bold; margin-left: 6px;"></span>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+         <!-- Hero Section -->
+       <!-- <section class="search-section">
+            <h2>
+                <i class="fas fa-robot"></i>
+                AI Price Prediction
+            </h2>
+            <p>Get instant, accurate property price predictions powered by advanced machine learning</p>
+        </section>
+    -->
+        <section class="ai-hero">
+    <h2>
+        <i class="fas fa-robot"></i>
+        AI Price Prediction
+    </h2>
+    <p>Get instant, accurate property price predictions powered by advanced machine learning</p>
+</section>
+
+        <!-- Main Content Grid -->
+        <section class="content-grid">
+            <!-- Left: Input Form -->
+            <div class="form-section">
+                <div class="form-card">
+                    <div class="form-header">
+                        <h2><i class="fas fa-calculator"></i> Property Details</h2>
+                        <p>Enter your property information for accurate price prediction</p>
+                    </div>
+                    
+                    <form id="predictionForm" class="prediction-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="city">
+                                    <i class="fas fa-city"></i>
+                                    City
+                                </label>
+                                <select id="city" name="city" required>
+                                    <option value="mumbai" selected>Mumbai</option>
+                                    <option value="delhi">Delhi</option>
+                                    <option value="bangalore">Bangalore</option>
+                                    <option value="chennai">Chennai</option>
+                                    <option value="pune">Pune</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="locality">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    Locality
+                                </label>
+                                <div class="location-input-group">
+                                    <input type="text" id="locality" name="locality" placeholder="e.g., Bandra, Andheri, Powai" required>
+                                    <button type="button" id="detectLocationBtn" class="location-btn" title="Detect My Location">
+                                        <i class="fas fa-crosshairs"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="property_type">
+                                    <i class="fas fa-building"></i>
+                                    Property Type
+                                </label>
+                                <select id="property_type" name="property_type" required>
+                                    <option value="apartment" selected>Apartment</option>
+                                    <option value="villa">Villa</option>
+                                    <option value="house">House</option>
+                                    <option value="penthouse">Penthouse</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="area">
+                                    <i class="fas fa-expand-arrows-alt"></i>
+                                    Super Built-Up Area (sqft)
+                                </label>
+                                <input type="number" id="area" name="area" placeholder="e.g., 1200" min="100" max="10000" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="bedroom_num">
+                                    <i class="fas fa-bed"></i>
+                                    BHK
+                                </label>
+                                <select id="bedroom_num" name="bedroom_num" required>
+                                    <option value="1">1 BHK</option>
+                                    <option value="2" selected>2 BHK</option>
+                                    <option value="3">3 BHK</option>
+                                    <option value="4">4 BHK</option>
+                                    <option value="5">5+ BHK</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="bathroom_num">
+                                    <i class="fas fa-bath"></i>
+                                    Bathrooms
+                                </label>
+                                <select id="bathroom_num" name="bathroom_num" required>
+                                    <option value="1">1</option>
+                                    <option value="2" selected>2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                    <option value="5">5+</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="furnished">
+                                    <i class="fas fa-couch"></i>
+                                    Furnishing
+                                </label>
+                                <select id="furnished" name="furnished" required>
+                                    <option value="unfurnished" selected>Unfurnished</option>
+                                    <option value="semi-furnished">Semi-Furnished</option>
+                                    <option value="fully-furnished">Fully Furnished</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="age">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    Property Age (years)
+                                </label>
+                                <select id="age" name="age" required>
+                                    <option value="0" selected>Under Construction</option>
+                                    <option value="1">0-1 years</option>
+                                    <option value="5">1-5 years</option>
+                                    <option value="10">5-10 years</option>
+                                    <option value="15">10-15 years</option>
+                                    <option value="20">15+ years</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="parking">
+                                    <i class="fas fa-car"></i>
+                                    Parking
+                                </label>
+                                <select id="parking" name="parking">
+                                    <option value="0">No Parking</option>
+                                    <option value="1" selected>1 Parking</option>
+                                    <option value="2">2 Parking</option>
+                                    <option value="3">3+ Parking</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="amenities_count">
+                                    <i class="fas fa-swimming-pool"></i>
+                                    Amenities Count
+                                </label>
+                                <select id="amenities_count" name="amenities_count">
+                                    <option value="0">Basic</option>
+                                    <option value="3" selected>Standard (3-5)</option>
+                                    <option value="7">Premium (6-10)</option>
+                                    <option value="15">Luxury (10+)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Hidden coordinates for backend -->
+                        <input type="hidden" id="latitude" name="latitude" value="19.0760">
+                        <input type="hidden" id="longitude" name="longitude" value="72.8777">
+                        
+                        <!-- Interactive Map -->
+                        <div class="form-group map-group">
+                            <label>
+                                <i class="fas fa-map"></i>
+                                Select Location on Map
+                            </label>
+                            <div id="locationMap" class="location-map"></div>
+                            <p class="map-instruction">Click on the map to select your property location</p>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" id="resetBtn" class="btn-secondary">
+                                <i class="fas fa-undo"></i>
+                                Reset
+                            </button>
+                            <button type="submit" id="predictBtn" class="btn-primary">
+                                <i class="fas fa-robot"></i>
+                                <span class="btn-text">Predict Price</span>
+                                <div class="loading-spinner" style="display: none;">
+                                    <i class="fas fa-spinner fa-spin"></i>
+                                </div>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Right: Results Section -->
+            <div class="results-section">
+                <div class="results-card">
+                    <div class="results-header">
+                        <h2><i class="fas fa-chart-line"></i> Prediction Results</h2>
+                        <p>AI-powered price analysis and insights</p>
+                    </div>
+                    
+                    <!-- Prediction Display -->
+                    <div id="predictionDisplay" class="prediction-display" style="display: none;">
+                        <div class="price-card">
+                            <div class="price-label">Predicted Price</div>
+                            <div id="predictedPrice" class="price-value">₹0</div>
+                            <div class="price-subtitle">Estimated Market Value</div>
+                        </div>
+                        
+                        <div class="confidence-meter">
+                            <div class="confidence-label">Confidence Score</div>
+                            <div class="confidence-circle">
+                                <svg class="progress-ring" width="120" height="120">
+                                    <circle class="progress-ring-circle" stroke="#e0e7ff" stroke-width="8" fill="transparent" r="52" cx="60" cy="60"/>
+                                    <circle id="confidenceRing" class="progress-ring-circle progress-ring-fill" stroke="#3b82f6" stroke-width="8" fill="transparent" r="52" cx="60" cy="60" style="stroke-dasharray: 326.73; stroke-dashoffset: 326.73;"/>
+                                </svg>
+                                <div id="confidenceValue" class="confidence-percentage">0%</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Action Buttons -->
+                        <div class="action-buttons">
+                            <button id="explainPriceBtn" class="btn-secondary">
+                                <i class="fas fa-volume-up"></i>
+                                🔊 Explain Price
+                            </button>
+                            <button id="shareResultBtn" class="btn-secondary">
+                                <i class="fas fa-share"></i>
+                                Share Result
+                            </button>
+                        </div>
+
+                        <!-- Charts Section -->
+                        <div id="chartsSection" class="charts-section" style="display: none;">
+                            <div class="chart-container">
+                                <h3><i class="fas fa-chart-line"></i> Price Trend in Area</h3>
+                                <canvas id="priceTrendChart" class="chart"></canvas>
+                            </div>
+                            
+                            <div class="chart-container">
+                                <h3><i class="fas fa-chart-pie"></i> Category Comparison</h3>
+                                <canvas id="categoryChart" class="chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- Default State -->
+                    <div id="defaultState" class="default-state">
+                        <div class="default-icon">
+                            <i class="fas fa-search-dollar"></i>
+                        </div>
+                        <h3>Ready to Predict</h3>
+                        <p>Fill in the property details and click "Predict Price" to get an AI-powered price estimate</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Recommended Properties Section -->
+        <section id="recommendationsSection" class="recommendations-section" style="display: none;
+        padding: 0%;">
+            <div class="recommendations-header">
+                <h2><i class="fas fa-star"></i> Recommended for You</h2>
+                <p>Similar properties in your area based on your preferences</p>
+            </div>
+            <div id="recommendationsGrid" class="recommendations-grid">
+                <!-- Recommendations will be populated by JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 House Predictions. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="ai-prediction.js"></script>
+</body>
+</html>

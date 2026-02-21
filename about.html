@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About - House Predictions</title>
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+    }
+
+    /* Header */
+    .header {
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+      padding: 1rem 2rem;
+    }
+
+    .header-content {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      font-weight: 800;
+      font-size: 1.4rem;
+    }
+
+    .logo i {
+      color: #00eaff;
+    }
+
+    /* Navigation */
+    .nav {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: rgba(255,255,255,0.85);
+      font-weight: 500;
+      position: relative;
+      transition: color .3s ease;
+    }
+
+    .nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(to right, #00eaff, #7cffcb);
+      transition: width .3s ease;
+    }
+
+    .nav a:hover {
+      color: #fff;
+    }
+
+    .nav a:hover::after,
+    .nav a.active::after {
+      width: 100%;
+    }
+
+    .nav a.active {
+      color: #7cffcb;
+      font-weight: 600;
+    }
+
+    /* Main Content */
+    .main-content {
+      padding: 4rem 1rem;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .about-card {
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(25px);
+      border-radius: 24px;
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 2.5rem;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+      animation: fadeIn 1s ease;
+    }
+
+    .about-card h2 {
+      font-size: 2.4rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      background: linear-gradient(to right, #00eaff, #7cffcb);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .about-card p {
+      line-height: 1.9;
+      opacity: 0.9;
+      font-size: 1.05rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Feature Grid */
+    .features {
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .feature-box {
+      background: rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 1.3rem;
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    .feature-box:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 25px rgba(0,234,255,0.25);
+    }
+
+    .feature-box h3 {
+      font-size: 1.2rem;
+      margin-bottom: .5rem;
+      color: #7cffcb;
+    }
+
+    .feature-box p,
+    .feature-box ol {
+      opacity: 0.85;
+      line-height: 1.7;
+      font-size: .95rem;
+    }
+
+    /* Buttons */
+    .actions {
+      margin-top: 2rem;
+      display: flex;
+      gap: 1rem;
+    }
+
+    .btn {
+      padding: .8rem 1.4rem;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      transition: all .3s ease;
+    }
+
+    .btn-secondary {
+      background: linear-gradient(135deg, #00eaff, #7cffcb);
+      color: #002b36;
+    }
+
+    .btn-secondary:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 25px rgba(0,234,255,0.4);
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 4rem;
+      padding: 1.2rem;
+      text-align: center;
+      font-size: .9rem;
+      opacity: 0.7;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .nav {
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <div class="logo">
+        <i class="fas fa-home"></i>
+        House Predictions
+      </div>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="browse.html">Browse</a>
+        <a href="ai-price-prediction.html">AI Price Prediction</a>
+        <a href="chatbot.html">Chatbot</a>
+        <a href="about.html" class="active">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+      <section class="about-card">
+
+        <h2>About House Predictions</h2>
+        <p>
+          House Predictions is a modern real-estate web application designed to help renters and buyers
+          discover their perfect homes effortlessly. Explore verified listings, compare prices,
+          and make confident decisions with clarity and ease.
+        </p>
+
+        <div class="features">
+          <div class="feature-box">
+            <h3>Smart Search</h3>
+            <p>Filter properties by location, price, rooms, and amenities to find exactly what you need.</p>
+          </div>
+          <div class="feature-box">
+            <h3>Detailed Listings</h3>
+            <p>View high-quality images, pricing, and property details in a clean, modern layout.</p>
+          </div>
+          <div class="feature-box">
+            <h3>Saved Favorites</h3>
+            <p>Bookmark homes you love and access them anytime from your profile.</p>
+          </div>
+          <div class="feature-box">
+            <h3>Connect With Agents</h3>
+            <p>Reach out to agents instantly for visits, inquiries, or more information.</p>
+          </div>
+        </div>
+
+        <div class="features">
+          <div class="feature-box">
+            <h3>How To Use</h3>
+            <ol>
+              <li>Browse properties using filters</li>
+              <li>View full details and photos</li>
+              <li>Save or contact agents</li>
+              <li>Login to manage favorites</li>
+            </ol>
+          </div>
+          <div class="feature-box">
+            <h3>Our Mission</h3>
+            <p>
+              To simplify home discovery using elegant design and powerful features that users love.
+            </p>
+          </div>
+        </div>
+
+        <div class="actions">
+          <a href="contact.html" class="btn btn-secondary">
+            <i class="fas fa-envelope"></i> Contact Us
+          </a>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    &copy; 2025 House Predictions. All rights reserved.
+  </footer>
+
+</body>
+</html>

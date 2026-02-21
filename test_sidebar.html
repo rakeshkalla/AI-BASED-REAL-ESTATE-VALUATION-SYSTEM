@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sidebar Test - House Predictions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Simple Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-home"></i>
+                <h1>House Predictions</h1>
+            </div>
+            <nav class="nav">
+                <a href="index.html">Home</a>
+                <a href="browse.html">Browse</a>
+                <a href="agent.html">Agents</a>
+                <a href="contact.html">Contact</a>
+                <div class="hamburger-menu">
+                  <button class="hamburger-toggle" aria-haspopup="true" aria-expanded="false" title="More">
+                    <i class="fas fa-bars" style="font-size:1.25rem;"></i>
+                  </button>
+                  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+                  <div class="hamburger-dropdown" role="menu">
+                    <div class="sidebar-header">
+                      <h3 class="sidebar-title">Menu</h3>
+                      <button class="sidebar-close" aria-label="Close menu">
+                        <i class="fas fa-times"></i>
+                      </button>
+                    </div>
+                    <div class="sidebar-nav">
+                      <a href="dashboard.html" role="menuitem">
+                        <i class="fas fa-chart-line"></i>
+                        Dashboard
+                      </a>
+                      <a href="recommendations.html" role="menuitem">
+                        <i class="fas fa-magic"></i>
+                        Smart Recommendations
+                      </a>
+                      <a href="chatbot.html" role="menuitem">
+                        <i class="fas fa-robot"></i>
+                        Chatbot
+                      </a>
+                      <a href="loan.html" role="menuitem">
+                        <i class="fas fa-calculator"></i>
+                        Loan Calculator
+                      </a>
+                      <a href="ai-price-prediction.html" role="menuitem">
+                        <i class="fas fa-brain"></i>
+                        AI Price Prediction
+                      </a>
+                      <a href="about.html" role="menuitem">
+                        <i class="fas fa-info-circle"></i>
+                        About
+                      </a>
+                      <a href="#" role="menuitem" class="voice-assistant-link">
+                        <i class="fas fa-microphone"></i>
+                        AI Voice Assistant
+                      </a>
+                    </div>
+                    <div class="sidebar-footer">
+                      <p>House Predictions</p>
+                    </div>
+                  </div>
+                </div>
+                <a href="login.html">Login</a>
+                <a href="register.html">Register</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div style="text-align: center; padding: 4rem 2rem;">
+            <h1 style="color: #ffffff; margin-bottom: 2rem;">Sidebar Test Page</h1>
+            <p style="color: rgba(255,255,255,0.8); font-size: 1.2rem; margin-bottom: 2rem;">
+                Click the hamburger menu (☰) in the top right to test the new sidebar functionality.
+            </p>
+            <div style="background: rgba(255,255,255,0.1); padding: 2rem; border-radius: 15px; backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.2); max-width: 600px; margin: 0 auto;">
+                <h3 style="color: #ffffff; margin-bottom: 1rem;">Features to Test:</h3>
+                <ul style="color: rgba(255,255,255,0.9); text-align: left; line-height: 1.8;">
+                    <li>✅ Sidebar slides in from the right</li>
+                    <li>✅ Overlay appears behind sidebar</li>
+                    <li>✅ Smart Recommendations link is visible</li>
+                    <li>✅ Dashboard link is visible</li>
+                    <li>✅ Close button (×) works</li>
+                    <li>✅ Clicking overlay closes sidebar</li>
+                    <li>✅ Pressing Escape key closes sidebar</li>
+                    <li>✅ Clicking any link closes sidebar</li>
+                    <li>✅ Responsive design on mobile</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

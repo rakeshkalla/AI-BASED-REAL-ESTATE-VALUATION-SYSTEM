@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maps - House Predictions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Simple Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-home"></i>
+                <h1>House Predictions</h1>
+            </div>
+            <nav class="nav">
+                <a href="index.html">Home</a>
+                <a href="#">Search</a>
+                <a href="#">About</a>
+                <a href="#">Contact</a>
+                <a href="login.html">Login</a>
+                <a href="register.html">Register</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="map-section">
+            <div class="map-container">
+                <h3>Property Locations</h3>
+                <div class="map">
+                    <gmp-map
+                      center="13.067439,80.237617"
+                      zoom="10"
+                      map-id="DEMO_MAP_ID"
+                      style="height: 500px; width: 100%; border-radius: 12px; overflow: hidden;"
+                    ></gmp-map>
+                </div>
+            </div>
+            
+            <div class="nearby">
+                <h4>Nearby Places</h4>
+                <ul>
+                    <li><i class="fas fa-shopping-cart"></i> Shopping Mall - 5 min walk</li>
+                    <li><i class="fas fa-utensils"></i> Restaurants - 3 min walk</li>
+                    <li><i class="fas fa-school"></i> Schools - 10 min drive</li>
+                    <li><i class="fas fa-hospital"></i> Hospital - 15 min drive</li>
+                    <li><i class="fas fa-train"></i> Mumbai Central - 20 min drive</li>
+                    <li><i class="fas fa-plane"></i> Mumbai Airport - 45 min drive</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <!-- Simple Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 House Predictions. All rights reserved.</p>
+    </footer>
+
+    <script
+      src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBmU_NE3pPxHyyVgmsZ-xCfxjAlSWO4RJ8&libraries=maps"
+      defer
+    ></script>
+    <script src="script.js"></script>
+</body>
+</html>
+  

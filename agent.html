@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent Profiles - House Predictions</title>
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter', sans-serif; }
+    body { min-height:100vh; background: linear-gradient(135deg,#0f2027,#203a43,#2c5364); color:#fff; }
+
+    /* Header */
+    .header {
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+      padding: 1rem 2rem;
+    }
+    .header-content {
+      max-width: 1200px;
+      margin:auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+    }
+    .logo { display:flex; align-items:center; gap:.6rem; font-weight:800; font-size:1.4rem; }
+    .logo i { color:#00eaff; }
+    .nav { display:flex; gap:1.5rem; flex-wrap:wrap; }
+    .nav a { text-decoration:none; color: rgba(255,255,255,0.85); font-weight:500; position:relative; transition: color 0.3s ease; }
+    .nav a:hover { color:#fff; }
+    .nav a.active { color:#7cffcb; font-weight:600; }
+
+    /* Page Header */
+    .page-header { text-align:center; margin-bottom:2rem; }
+    .page-header h2 { font-size:2.4rem; font-weight:800; background: linear-gradient(to right,#00eaff,#7cffcb); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:.5rem; }
+    .page-header p { font-size:1rem; color: rgba(255,255,255,0.85); }
+
+    /* Agents Grid */
+    .agents-grid {
+      display:grid;
+      grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+      gap:1.5rem;
+    }
+    .agent-card {
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(25px);
+      border-radius: 20px;
+      border:1px solid rgba(255,255,255,0.25);
+      padding:1.5rem;
+      text-align:center;
+      box-shadow:0 15px 40px rgba(0,0,0,0.25);
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .agent-card:hover { transform: translateY(-8px); box-shadow:0 20px 50px rgba(0,234,255,0.35); }
+
+    .agent-avatar img { width:120px; height:120px; object-fit:cover; border-radius:50%; margin-bottom:1rem; border:3px solid #00eaff; }
+
+    .agent-info h3 { font-size:1.3rem; font-weight:700; margin-bottom:.5rem; color:#7cffcb; }
+
+    .agent-rating { display:flex; align-items:center; justify-content:center; gap:.5rem; margin-bottom:1rem; }
+    .agent-rating .stars i { color:#00eaff; }
+    .agent-rating span { font-size:.9rem; color: rgba(255,255,255,0.85); }
+
+    .contact-info p { margin:0.2rem 0; font-size:.95rem; color: rgba(255,255,255,0.85); display:flex; align-items:center; justify-content:center; gap:.4rem; }
+
+    .btn-primary {
+      margin-top:1rem;
+      padding:.7rem 1.3rem;
+      border:none;
+      border-radius:30px;
+      background: linear-gradient(135deg,#00eaff,#7cffcb);
+      color:#002b36;
+      font-weight:600;
+      cursor:pointer;
+      display:inline-flex;
+      align-items:center;
+      gap:.5rem;
+      transition: all .3s ease;
+    }
+    .btn-primary:hover { transform:scale(1.05); box-shadow:0 10px 25px rgba(0,234,255,0.4); }
+
+    /* Modal */
+    .modal {
+      position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6);
+      display:flex; justify-content:center; align-items:center; padding:1rem; z-index:1000;
+    }
+    .modal-content {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(25px);
+      border-radius:20px;
+      padding:2rem;
+      width:100%;
+      max-width:450px;
+      box-shadow:0 20px 50px rgba(0,0,0,0.35);
+      position:relative;
+    }
+    .modal-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; }
+    .modal-header h3 { font-size:1.5rem; background: linear-gradient(to right,#00eaff,#7cffcb); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; margin:0; }
+    .close-btn { background:none; border:none; font-size:1.5rem; cursor:pointer; color:#fff; }
+
+    .agent-form .form-group { margin-bottom:1rem; text-align:left; }
+    .agent-form label { display:block; margin-bottom:.3rem; font-weight:500; }
+    .agent-form input, .agent-form textarea {
+      width:100%; padding:.6rem .8rem; border-radius:12px; border:none;
+      outline:none; font-size:.95rem; background: rgba(255,255,255,0.15); color:#fff;
+    }
+    .agent-form textarea { resize:none; }
+    .btn-submit {
+      margin-top:1rem; width:100%; padding:.7rem; border:none; border-radius:30px;
+      background: linear-gradient(135deg,#00eaff,#7cffcb); color:#002b36; font-weight:600; cursor:pointer;
+      display:flex; justify-content:center; align-items:center; gap:.5rem; transition:all .3s ease;
+    }
+    .btn-submit:hover { transform:scale(1.05); box-shadow:0 10px 25px rgba(0,234,255,0.4); }
+
+    /* Footer */
+    .footer { text-align:center; padding:1.2rem; font-size:.9rem; opacity:.7; margin-top:3rem; }
+
+    @media(max-width:600px){ .agent-card{ padding:1rem; } }
+  </style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <div class="header-content">
+    <div class="logo"><i class="fas fa-home"></i> House Predictions</div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="browse.html">Browse</a>
+      <a href="agent.html" class="active">Agents</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="chatbot.html">Chatbot</a>
+      <a href="loan.html">Loan</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="login.html">Login</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Page Header -->
+<section class="page-header">
+  <h2>Meet Our Expert Agents</h2>
+  <p>Connect with the best real estate professionals in your area</p>
+</section>
+
+<!-- Agents Grid -->
+<section class="agents-list-section">
+  <div class="agents-grid" id="agentsGrid">
+
+    <!-- Agent 1 -->
+    <div class="agent-card" data-rating="4.9">
+      <div class="agent-avatar">
+        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Agent John Doe">
+      </div>
+      <div class="agent-info">
+        <h3>John Doe</h3>
+        <div class="agent-rating">
+          <div class="stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <span>4.9/5</span>
+        </div>
+        <div class="contact-info">
+          <p><i class="fas fa-envelope"></i> john@example.com</p>
+          <p><i class="fas fa-phone"></i> +91 9876543210</p>
+        </div>
+        <button class="btn-primary" onclick="selectAgent('John Doe')"><i class="fas fa-phone"></i> Contact</button>
+      </div>
+    </div>
+
+    <!-- Agent 2 -->
+    <div class="agent-card" data-rating="4.8">
+      <div class="agent-avatar">
+        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Agent Jane Smith">
+      </div>
+      <div class="agent-info">
+        <h3>Jane Smith</h3>
+        <div class="agent-rating">
+          <div class="stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+          </div>
+          <span>4.8/5</span>
+        </div>
+        <div class="contact-info">
+          <p><i class="fas fa-envelope"></i> jane@example.com</p>
+          <p><i class="fas fa-phone"></i> +91 9876543211</p>
+        </div>
+        <button class="btn-primary" onclick="selectAgent('Jane Smith')"><i class="fas fa-phone"></i> Contact</button>
+      </div>
+    </div>
+
+    <!-- Agent 3 -->
+    <div class="agent-card" data-rating="4.7">
+      <div class="agent-avatar">
+        <img src="https://randomuser.me/api/portraits/men/56.jpg" alt="Agent Robert Lee">
+      </div>
+      <div class="agent-info">
+        <h3>Robert Lee</h3>
+        <div class="agent-rating">
+          <div class="stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+          </div>
+          <span>4.7/5</span>
+        </div>
+        <div class="contact-info">
+          <p><i class="fas fa-envelope"></i> robert@example.com</p>
+          <p><i class="fas fa-phone"></i> +91 9876543212</p>
+        </div>
+        <button class="btn-primary" onclick="selectAgent('Robert Lee')"><i class="fas fa-phone"></i> Contact</button>
+      </div>
+    </div>
+
+    <!-- Agent 4 -->
+    <div class="agent-card" data-rating="4.6">
+      <div class="agent-avatar">
+        <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Agent Emily Davis">
+      </div>
+      <div class="agent-info">
+        <h3>Emily Davis</h3>
+        <div class="agent-rating">
+          <div class="stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+          </div>
+          <span>4.6/5</span>
+        </div>
+        <div class="contact-info">
+          <p><i class="fas fa-envelope"></i> emily@example.com</p>
+          <p><i class="fas fa-phone"></i> +91 9876543213</p>
+        </div>
+        <button class="btn-primary" onclick="selectAgent('Emily Davis')"><i class="fas fa-phone"></i> Contact</button>
+      </div>
+    </div>
+
+    <!-- Agent 5 -->
+    <div class="agent-card" data-rating="4.5">
+      <div class="agent-avatar">
+        <img src="https://randomuser.me/api/portraits/men/78.jpg" alt="Agent Michael Brown">
+      </div>
+      <div class="agent-info">
+        <h3>Michael Brown</h3>
+        <div class="agent-rating">
+          <div class="stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+          </div>
+          <span>4.5/5</span>
+        </div>
+        <div class="contact-info">
+          <p><i class="fas fa-envelope"></i> michael@example.com</p>
+          <p><i class="fas fa-phone"></i> +91 9876543214</p>
+        </div>
+        <button class="btn-primary" onclick="selectAgent('Michael Brown')"><i class="fas fa-phone"></i> Contact</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Contact Form Modal -->
+<div id="contactModal" class="modal" style="display:none;">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3>Contact Agent</h3>
+      <button class="close-btn" onclick="closeContactModal()">&times;</button>
+    </div>
+    <form id="agentContactForm" class="agent-form">
+      <div class="form-group"><label for="name">Your Name</label><input type="text" id="name" name="name" required></div>
+      <div class="form-group"><label for="email">Email Address</label><input type="email" id="email" name="email" required></div>
+      <div class="form-group"><label for="phone">Phone Number</label><input type="tel" id="phone" name="phone" required></div>
+      <div class="form-group"><label for="message">Message</label><textarea id="message" name="message" rows="4" placeholder="Tell me about your property requirements..."></textarea></div>
+      <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Send Message</button>
+    </form>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  &copy; 2025 House Predictions. All rights reserved.
+</footer>
+
+<script>
+let selectedAgent = null;
+
+function selectAgent(agentName) {
+  selectedAgent = agentName;
+  const modal = document.getElementById('contactModal');
+  modal.style.display = 'flex';
+  document.querySelector('.modal-header h3').textContent = `Contact ${agentName}`;
+}
+
+function closeContactModal() {
+  document.getElementById('contactModal').style.display = 'none';
+  selectedAgent = null;
+}
+
+document.getElementById('agentContactForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  alert(`Message sent! ${selectedAgent} will contact you soon.`);
+  this.reset();
+  closeContactModal();
+});
+
+// Close modal when clicking outside
+document.getElementById('contactModal').addEventListener('click', function(e){
+  if(e.target === this) closeContactModal();
+});
+</script>
+
+</body>
+</html>

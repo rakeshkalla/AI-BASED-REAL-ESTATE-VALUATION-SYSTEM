@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Properties - House Predictions</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-home"></i>
+                <h1>House Predictions</h1>
+            </div>
+            <nav class="nav">
+                <a href="index.html">Home</a>
+                <a href="browse.html" class="active">Browse</a>
+                <a href="agent.html">Agents</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="recommendations.html">Recommendations</a>
+                <a href="chatbot.html">Chatbot</a>
+                <a href="loan.html">Loan</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+                <a href="login.html">Login</a>
+                <a href="register.html">Register</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Search Section -->
+        <section class="search-section">
+            <div class="container">
+                <h2>Find Your Dream Property</h2>
+                <div class="search-bar">
+                    <div class="search-input">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Search by location, property name, or keywords...">
+                    </div>
+                    <button class="btn-primary" onclick="performSearch()">
+                        <i class="fas fa-search"></i>
+                        Search
+                    </button>
+                    <button class="btn-secondary" onclick="getSmartRecommendations()" style="margin-left: 10px;">
+                        <i class="fas fa-magic"></i>
+                        Smart Recommendations
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filter Section -->
+        <section class="filter-section">
+            <div class="container">
+                <div class="filter-container">
+                    <h3>Filter Properties</h3>
+                    <div class="filter-grid">
+                        <!-- Property Type Filter -->
+                        <div class="filter-group">
+                            <label>Property Type</label>
+                            <div class="filter-options">
+                                <label class="filter-option">
+                                    <input type="checkbox" name="propertyType" value="house">
+                                    <span class="checkmark"></span>
+                                    House
+                                </label>
+                                <label class="filter-option">
+                                    <input type="checkbox" name="propertyType" value="apartment">
+                                    <span class="checkmark"></span>
+                                    Apartment
+                                </label>
+                                <label class="filter-option">
+                                    <input type="checkbox" name="propertyType" value="farmhouse">
+                                    <span class="checkmark"></span>
+                                    Farm House
+                                </label>
+                                <label class="filter-option">
+                                    <input type="checkbox" name="propertyType" value="villa">
+                                    <span class="checkmark"></span>
+                                    Villa
+                                </label>
+                                <label class="filter-option">
+                                    <input type="checkbox" name="propertyType" value="condo">
+                                    <span class="checkmark"></span>
+                                    Condo
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Bedrooms Filter -->
+                        <div class="filter-group">
+                            <label>Bedrooms</label>
+                            <div class="filter-options">
+                                <label class="filter-option">
+                                    <input type="checkbox" name="bedrooms" value="1">
+                                    <span class="checkmark"></span>
+                                    1 Bedroom
+                                </label>
+                                <label class="filter-option">
+                                    <input type="checkbox" name="bedrooms" value="2">
+                                    <span class="checkmark"></span>
+                                    2 Bedrooms
+                                </label>
+                                <label class="filter-option">
+                                    <input type="checkbox" name="bedrooms" value="3">
+                                    <span class="checkmark"></span>
+                                    3 Bedrooms
+                                </label>
+                                <label class="filter-option">
+                                    <input type="checkbox" name="bedrooms" value="4">
+                                    <span class="checkmark"></span>
+                                    4+ Bedrooms
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Bathrooms Filter -->
+                        <div class="filter-group">
+                            <label>Bathrooms</label>
+                            <div class="filter-options">
+                                <label class="filter-option">
+                                    <input type="checkbox" name="bathrooms" value="1">
+                                    <span class="checkmark"></span>
+                                    1 Bathroom
+                                </label>
+                                <label class="filter-option">
+                                    <input type="checkbox" name="bathrooms" value="2">
+                                    <span class="checkmark"></span>
+                                    2 Bathrooms
+                                </label>
+                                <label class="filter-option">
+                                    <input type="checkbox" name="bathrooms" value="3">
+                                    <span class="checkmark"></span>
+                                    3+ Bathrooms
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Price Range Filter -->
+                        <div class="filter-group">
+                            <label>Price Range</label>
+                            <div class="price-range">
+                                <input type="range" id="priceMin" min="0" max="100000000" value="0" step="100000">
+                                <input type="range" id="priceMax" min="0" max="100000000" value="50000000" step="100000">
+                                <div class="price-labels">
+                                    <span id="minPriceLabel">₹0</span>
+                                    <span id="maxPriceLabel">₹5,00,00,000</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recommendation Filters -->
+                        <div class="filter-group">
+                            <label>Smart Filters</label>
+                            <div class="filter-options">
+                                <label class="filter-option">
+                                    <input type="checkbox" name="smartFilters" value="nearWorkplace">
+                                    <span class="checkmark"></span>
+                                    Near My Workplace
+                                </label>
+                                <label class="filter-option">
+                                    <input type="checkbox" name="smartFilters" value="valueForMoney">
+                                    <span class="checkmark"></span>
+                                    Best Value for Money
+                                </label>
+                                <label class="filter-option">
+                                    <input type="checkbox" name="smartFilters" value="trending">
+                                    <span class="checkmark"></span>
+                                    Trending Areas
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Workplace Location -->
+                        <div class="filter-group" id="workplaceGroup" style="display: none;">
+                            <label>Workplace Location</label>
+                            <div class="location-inputs">
+                                <input type="number" id="workplaceLat" placeholder="Latitude (e.g., 19.0760)" step="any">
+                                <input type="number" id="workplaceLon" placeholder="Longitude (e.g., 72.8777)" step="any">
+                                <input type="number" id="maxCommute" placeholder="Max Commute (km)" min="1" max="50" value="15">
+                            </div>
+                        </div>
+
+                        <!-- Location Filter -->
+                        <div class="filter-group">
+                            <label>Location</label>
+                            <select id="locationFilter">
+                                <option value="">All Locations</option>
+                                <option value="mumbai">Mumbai</option>
+                                <option value="delhi">Delhi</option>
+                                <option value="bangalore">Bangalore</option>
+                                <option value="chennai">Chennai</option>
+                                <option value="hyderabad">Hyderabad</option>
+                                <option value="pune">Pune</option>
+                                <option value="kolkata">Kolkata</option>
+                            </select>
+                        </div>
+
+                        <!-- Amenities Filter -->
+                        <div class="filter-group">
+                            <label>Amenities</label>
+                            <div class="filter-options">
+                                <label class="filter-option">
+                                    <input type="checkbox" name="amenities" value="parking">
+                                    <span class="checkmark"></span>
+                                    Parking
+                                </label>
+                                <label class="filter-option">
+                                    <input type="checkbox" name="amenities" value="garden">
+                                    <span class="checkmark"></span>
+                                    Garden
+                                </label>
+                                <label class="filter-option">
+                                    <input type="checkbox" name="amenities" value="pool">
+                                    <span class="checkmark"></span>
+                                    Swimming Pool
+                                </label>
+                                <label class="filter-option">
+                                    <input type="checkbox" name="amenities" value="gym">
+                                    <span class="checkmark"></span>
+                                    Gym
+                                </label>
+                                <label class="filter-option">
+                                    <input type="checkbox" name="amenities" value="security">
+                                    <span class="checkmark"></span>
+                                    24/7 Security
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="filter-actions">
+                        <button class="btn-secondary" onclick="clearFilters()">
+                            <i class="fas fa-times"></i>
+                            Clear All
+                        </button>
+                        <button class="btn-primary" onclick="applyFilters()">
+                            <i class="fas fa-filter"></i>
+                            Apply Filters
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-section">
+            <div class="container">
+                <div class="results-header">
+                    <h3>Browse Results</h3>
+                    <div class="results-count">
+                        <span id="resultsCount">0 properties found</span>
+                    </div>
+                </div>
+
+                <div class="properties-grid" id="propertiesGrid">
+                    <!-- Properties will be dynamically loaded here -->
+                </div>
+
+                <div class="no-results" id="noResults" style="display: none;">
+                    <i class="fas fa-search"></i>
+                    <h4>No properties found</h4>
+                    <p>Try adjusting your search criteria or filters</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 House Predictions. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="browse.js"></script>
+</body>
+</html>
